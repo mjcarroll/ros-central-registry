@@ -1001,8 +1001,8 @@ def _py_package_files(ctx, infos):
         for info in sorted(by_dir[rel_dir], key = lambda i: i.interface_file.basename):
             module = "{}.{}.{}".format(info.package_name, info.interface_type, info.interface_file.basename[:-len(".py")])
             for name in [info.interface_name] + [info.interface_name + s for s in _PY_INIT_SUFFIXES.get(info.interface_type, [])]:
-                lines.append("from {} import {} as {}  # noqa: F401".format(module, name, name))
-        init = ctx.actions.declare_file(rel_dir + "/__init__.py")
+                lines.append("from {} import {} as {}".format(module, name, name))
+        init = ctx.actions.declare_file(rel_dir + "/__init__.pyi")
         ctx.actions.write(init, "\n".join(lines) + "\n")
         files.append(init)
         typed_dirs[rel_dir.rpartition("/")[0]] = True
